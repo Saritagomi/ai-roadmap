@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Week 1 · Python Foundations — The AI Roadmap</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234ec27a'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-size='62' font-family='system-ui' font-weight='900' fill='white'%3E1%3C/text%3E%3C/svg%3E" />
+</head>
+<body data-week="1">
+
+<div class="global-watermark"><span>Sarita Gomi</span></div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav class="nav">
+    <a href="index.html" class="nav-brand">
+      <span class="star">✦</span>
+      <span>Roadmap</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="week-1.html" class="active">Week 1</a>
+      <a href="week-2.html">Week 2</a>
+      <a href="week-3.html">Week 3</a>
+      <a href="resources.html">Resources</a>
+    </div>
+    <div class="nav-tools">
+      <button id="expandAll" title="Expand all"><span class="label"><span class="txt">Expand all</span></span></button>
+      <button id="studyBtn" title="Study mode">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+        <span class="label">Study</span>
+      </button>
+    </div>
+  </nav>
+  <div class="progress-line"><div class="track"><div class="progress-bar"></div></div></div>
+</div>
+
+<!-- WEEK HERO -->
+<section class="week-hero" data-week="1">
+  <div class="container">
+    <div class="hero-eyebrow fade-in delay-1">
+      <span class="chip mint"><span class="dot"></span>Week 1 · Days 1 — 7</span>
+    </div>
+
+    <div class="header-row fade-in delay-2">
+      <div class="week-badge">1</div>
+      <div style="flex: 1; min-width: 250px;">
+        <h1>Python &amp;<br><span class="accent">Automation Foundations.</span></h1>
+        <p class="lead">Before you build with AI, you build with Python. This week is the unglamorous part nobody talks about — generators, async, APIs, data, scraping — but it's exactly what separates engineers who ship from engineers who tinker.</p>
+      </div>
+    </div>
+
+    <div class="week-progress fade-in delay-3">
+      <span class="label">Days</span>
+      <span class="dot" data-day="1">1</span>
+      <span class="dot" data-day="2">2</span>
+      <span class="dot" data-day="3">3</span>
+      <span class="dot" data-day="4">4</span>
+      <span class="dot" data-day="5">5</span>
+      <span class="dot" data-day="6">6</span>
+      <span class="dot" data-day="7">7</span>
+    </div>
+  </div>
+</section>
+
+<!-- DAYS -->
+<section>
+  <div class="container">
+    <div class="days">
+
+      <!-- DAY 1 -->
+      <article class="day" id="day-1" data-day="1">
+        <header class="day-head">
+          <div class="day-num"><small>Day</small>01</div>
+          <div class="day-title">
+            <h3>Advanced Python Basics</h3>
+            <div class="tags"><span>Generators</span><span>Decorators</span><span>Type hints</span></div>
+          </div>
+          <div class="day-status">Not started</div>
+        </header>
+        <div class="day-body"><div class="day-body-inner">
+
+          <div class="day-section is-concept">
+            <span class="label">💡 Concept</span>
+            <div class="content">
+              <p>Python feels obvious at the start — <code>print</code>, <code>if</code>, <code>for</code>, <code>def</code>. But almost every intermediate engineer has gaps in the parts that matter most for AI work: lazy iteration, decorators, unpacking, context managers. This day plugs those gaps.</p>
+              <p>You won't need every pattern every day. But when you read a LangChain source file or a FastAPI route and it makes sense at first glance — that's the goal.</p>
+            </div>
+          </div>
+
+          <div class="day-section is-learn">
+            <span class="label">📚 Learn</span>
+            <div class="content">
+              <ul>
+                <li><strong>Comprehensions</strong> — list, dict, set, generator. Pythonic data shaping in one line.</li>
+                <li><strong>*args &amp; **kwargs</strong> — flexible function signatures. You'll see them everywhere.</li>
+                <li><strong>Generators</strong> — <code>yield</code> for lazy streams. The whole point of streaming AI responses.</li>
+                <li><strong>Decorators</strong> — functions that wrap functions. <code>@property</code>, <code>@app.route</code>, <code>@cache</code>.</li>
+                <li><strong>Type hints</strong> — <code>def f(x: int) -&gt; str:</code>. Modern Python is typed Python.</li>
+                <li><strong>Context managers</strong> — <code>with open(...) as f:</code>. And how to write your own.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="day-section is-code">
+            <span class="label">💻 Code</span>
+            <div class="content">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="filename">streaming_pipeline.py</span>
+                  <button class="copy-btn">Copy</button>
+                </div>
+<pre><span class="com"># A small generator pipeline — the pattern AI streaming is built on</span>
+<span class="kw">from</span> typing <span class="kw">import</span> Iterator
+
+<span class="kw">def</span> <span class="fn">read_lines</span>(path: <span class="kw">str</span>) -&gt; Iterator[<span class="kw">str</span>]:
+    <span class="kw">with</span> <span class="fn">open</span>(path) <span class="kw">as</span> f:
+        <span class="kw">for</span> line <span class="kw">in</span> f:
+            <span class="kw">yield</span> line.<span class="fn">strip</span>()
+
+<span class="kw">def</span> <span class="fn">non_empty</span>(lines: Iterator[<span class="kw">str</span>]) -&gt; Iterator[<span class="kw">str</span>]:
+    <span class="kw">return</span> (l <span class="kw">for</span> l <span class="kw">in</span> lines <span class="kw">if</span> l)
+
+<span class="kw">def</span> <span class="fn">timed</span>(fn):
+    <span class="kw">from</span> time <span class="kw">import</span> perf_counter
+    <span class="kw">def</span> <span class="fn">wrapper</span>(*args, **kwargs):
+        t = <span class="fn">perf_counter</span>()
+        result = <span class="fn">fn</span>(*args, **kwargs)
+        <span class="fn">print</span>(<span class="str">f"{fn.__name__}: {perf_counter()-t:.3f}s"</span>)
+        <span class="kw">return</span> result
+    <span class="kw">return</span> wrapper
+
+<span class="kw">@timed</span>
+<span class="kw">def</span> <span class="fn">count_lines</span>(path: <span class="kw">str</span>) -&gt; <span class="kw">int</span>:
+    <span class="kw">return</span> <span class="fn">sum</span>(<span class="num">1</span> <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">non_empty</span>(<span class="fn">read_lines</span>(path)))</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-section is-practice">
+            <span class="label">🎯 Practice</span>
+            <div class="content">
+              <p>Write a generator <code>chunks(seq, n)</code> that yields fixed-size pieces of any iterable. Then write a decorator <code>@retry(times=3)</code> that re-runs a function on exception. Two patterns, used a thousand times in production code.</p>
+
+              <div class="sidenote">
+                Spend two hours, not five. The goal isn't to master every pattern — it's to recognise them when you read someone else's code tomorrow.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div>
+              <div class="ck">Takeaway</div>
+              <p>Generators + decorators are the two patterns hiding inside every async framework, streaming API, and middleware system you'll touch.</p>
+            </div>
+          </div>
+
+          <div class="day-actions">
+            <button class="check-btn" data-day="1"><span class="box"></span><span class="txt">Mark complete</span></button>
+            <a href="#day-2" class="btn-text">Next: Day 2 →</a>
+          </div>
+
+        </div></div>
+      </article>
+
+      <!-- DAY 2 -->
+      <article class="day" id="day-2" data-day="2">
+        <header class="day-head">
+          <div class="day-num"><small>Day</small>02</div>
+          <div class="day-title">
+            <h3>OOP &amp; Modules</h3>
+            <div class="tags"><span>Classes</span><span>Inheritance</span><span>Packaging</span></div>
+          </div>
+          <div class="day-status">Not started</div>
+        </header>
+        <div class="day-body"><div class="day-body-inner">
+
+          <div class="day-section is-concept">
+            <span class="label">💡 Concept</span>
+            <div class="content">
+              <p>Python isn't OOP-first like Java — but every serious library you'll use (LangChain, FastAPI, SQLAlchemy, Pydantic) is class-heavy. You need to read class hierarchies fluently and write your own when state needs to live somewhere.</p>
+              <p>Also today: how to break code into modules and packages. The single-file <code>main.py</code> stops scaling around 300 lines.</p>
+            </div>
+          </div>
+
+          <div class="day-section is-learn">
+            <span class="label">📚 Learn</span>
+            <div class="content">
+              <ul>
+                <li><strong>Classes &amp; <code>__init__</code></strong> — state + behaviour in one place.</li>
+                <li><strong>Inheritance &amp; <code>super()</code></strong> — reuse, don't rewrite.</li>
+                <li><strong>Dunder methods</strong> — <code>__repr__</code>, <code>__eq__</code>, <code>__len__</code>. Make your classes feel native.</li>
+                <li><strong>@property &amp; @classmethod</strong> — controlled access, alternative constructors.</li>
+                <li><strong>Modules &amp; packages</strong> — <code>__init__.py</code>, relative imports, <code>pip install -e .</code></li>
+                <li><strong>Virtual envs</strong> — <code>python -m venv .venv</code>. Never install globally again.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="day-section is-code">
+            <span class="label">💻 Code</span>
+            <div class="content">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="filename">models/employee.py</span>
+                  <button class="copy-btn">Copy</button>
+                </div>
+<pre><span class="kw">from</span> dataclasses <span class="kw">import</span> dataclass, field
+
+<span class="kw">@dataclass</span>
+<span class="kw">class</span> <span class="fn">Employee</span>:
+    name: <span class="kw">str</span>
+    salary: <span class="kw">float</span>
+    skills: <span class="kw">list</span>[<span class="kw">str</span>] = field(default_factory=<span class="kw">list</span>)
+
+    <span class="kw">def</span> <span class="fn">raise_salary</span>(self, pct: <span class="kw">float</span>) -&gt; <span class="kw">None</span>:
+        self.salary *= (<span class="num">1</span> + pct / <span class="num">100</span>)
+
+    <span class="kw">@property</span>
+    <span class="kw">def</span> <span class="fn">tier</span>(self) -&gt; <span class="kw">str</span>:
+        <span class="kw">return</span> <span class="str">"senior"</span> <span class="kw">if</span> self.salary &gt; <span class="num">80_000</span> <span class="kw">else</span> <span class="str">"junior"</span>
+
+
+<span class="kw">class</span> <span class="fn">Manager</span>(Employee):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name, salary, reports=<span class="kw">None</span>):
+        <span class="fn">super</span>().<span class="fn">__init__</span>(name, salary)
+        self.reports = reports <span class="kw">or</span> []
+
+    <span class="kw">def</span> <span class="fn">__repr__</span>(self):
+        <span class="kw">return</span> <span class="str">f"&lt;Manager {self.name} · {len(self.reports)} reports&gt;"</span></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-section is-practice">
+            <span class="label">🎯 Practice</span>
+            <div class="content">
+              <p>Build a tiny package <code>weather_app/</code> with <code>fetch.py</code>, <code>parse.py</code>, and <code>main.py</code>. Make <code>main</code> import from the others. Then put it inside a venv. Trivial — but you'll do this every project.</p>
+
+              <div class="sidenote">
+                Always use <code>@dataclass</code> over hand-written <code>__init__</code> for plain-data classes. Less code, free <code>__repr__</code>, free equality.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div>
+              <div class="ck">Takeaway</div>
+              <p>Dataclasses for data, regular classes for behaviour, modules for organisation. That's 95% of Python project architecture.</p>
+            </div>
+          </div>
+
+          <div class="day-actions">
+            <button class="check-btn" data-day="2"><span class="box"></span><span class="txt">Mark complete</span></button>
+            <a href="#day-3" class="btn-text">Next: Day 3 →</a>
+          </div>
+
+        </div></div>
+      </article>
+
+      <!-- DAY 3 -->
+      <article class="day" id="day-3" data-day="3">
+        <header class="day-head">
+          <div class="day-num"><small>Day</small>03</div>
+          <div class="day-title">
+            <h3>Working with APIs</h3>
+            <div class="tags"><span>requests</span><span>JSON</span><span>REST</span></div>
+          </div>
+          <div class="day-status">Not started</div>
+        </header>
+        <div class="day-body"><div class="day-body-inner">
+
+          <div class="day-section is-concept">
+            <span class="label">💡 Concept</span>
+            <div class="content">
+              <p>Every AI app is, structurally, a Python program that calls APIs and arranges the results. Master the HTTP layer first — status codes, headers, JSON, auth — and the LLM APIs become trivial later.</p>
+              <p>The <code>requests</code> library is the entire universe here. Twenty minutes with its docs is a lifetime investment.</p>
+            </div>
+          </div>
+
+          <div class="day-section is-learn">
+            <span class="label">📚 Learn</span>
+            <div class="content">
+              <ul>
+                <li><strong>GET, POST, PUT, DELETE</strong> — and when each one makes sense.</li>
+                <li><strong>Headers &amp; auth</strong> — <code>Authorization: Bearer ...</code>, custom keys.</li>
+                <li><strong>JSON payloads</strong> — <code>response.json()</code>, <code>json=</code> parameter.</li>
+                <li><strong>Status codes</strong> — 200, 201, 204, 400, 401, 403, 404, 429, 500. Know them cold.</li>
+                <li><strong>Error handling</strong> — <code>raise_for_status()</code>, retries, timeouts.</li>
+                <li><strong>.env files</strong> — secrets out of code, with <code>python-dotenv</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="day-section is-code">
+            <span class="label">💻 Code</span>
+            <div class="content">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="filename">weather.py</span>
+                  <button class="copy-btn">Copy</button>
+                </div>
+<pre><span class="kw">import</span> os, requests
+<span class="kw">from</span> dotenv <span class="kw">import</span> load_dotenv
+
+<span class="fn">load_dotenv</span>()
+API_KEY = os.<span class="fn">getenv</span>(<span class="str">"OPENWEATHER_KEY"</span>)
+
+<span class="kw">def</span> <span class="fn">get_weather</span>(city: <span class="kw">str</span>) -&gt; <span class="kw">dict</span>:
+    url = <span class="str">"https://api.openweathermap.org/data/2.5/weather"</span>
+    params = {<span class="str">"q"</span>: city, <span class="str">"appid"</span>: API_KEY, <span class="str">"units"</span>: <span class="str">"metric"</span>}
+
+    r = requests.<span class="fn">get</span>(url, params=params, timeout=<span class="num">10</span>)
+    r.<span class="fn">raise_for_status</span>()
+    data = r.<span class="fn">json</span>()
+
+    <span class="kw">return</span> {
+        <span class="str">"city"</span>: data[<span class="str">"name"</span>],
+        <span class="str">"temp"</span>: data[<span class="str">"main"</span>][<span class="str">"temp"</span>],
+        <span class="str">"feels_like"</span>: data[<span class="str">"main"</span>][<span class="str">"feels_like"</span>],
+        <span class="str">"description"</span>: data[<span class="str">"weather"</span>][<span class="num">0</span>][<span class="str">"description"</span>],
+    }</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-section is-practice">
+            <span class="label">🎯 Practice</span>
+            <div class="content">
+              <p>Build a CLI that takes a city and prints a 3-day forecast. Then wrap the whole call in <code>try/except</code> with a sensible fallback. Bonus: add a <code>--json</code> flag that prints raw JSON for piping.</p>
+
+              <div class="sidenote">
+                Never commit a <code>.env</code> file. Add it to <code>.gitignore</code> on day one. Recruiters do check.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div>
+              <div class="ck">Takeaway</div>
+              <p>If you understand <code>requests.get()</code>, <code>r.json()</code>, and how to read a status code, you understand 80% of the OpenAI SDK already.</p>
+            </div>
+          </div>
+
+          <div class="day-actions">
+            <button class="check-btn" data-day="3"><span class="box"></span><span class="txt">Mark complete</span></button>
+            <a href="#day-4" class="btn-text">Next: Day 4 →</a>
+          </div>
+
+        </div></div>
+      </article>
+
+      <!-- DAY 4 -->
+      <article class="day" id="day-4" data-day="4">
+        <header class="day-head">
+          <div class="day-num"><small>Day</small>04</div>
+          <div class="day-title">
+            <h3>Async &amp; Concurrency</h3>
+            <div class="tags"><span>asyncio</span><span>aiohttp</span><span>gather</span></div>
+          </div>
+          <div class="day-status">Not started</div>
+        </header>
+        <div class="day-body"><div class="day-body-inner">
+
+          <div class="day-section is-concept">
+            <span class="label">💡 Concept</span>
+            <div class="content">
+              <p>Calling an LLM takes one to ten seconds. If you call it twenty times sequentially, your user waits two minutes. If you call them concurrently with <code>asyncio.gather</code>, they wait ten seconds. That's the whole pitch.</p>
+              <p>Async confuses people because the syntax is unfamiliar — <code>async def</code>, <code>await</code>, event loops. Learn the three rules and it stops being scary.</p>
+            </div>
+          </div>
+
+          <div class="day-section is-learn">
+            <span class="label">📚 Learn</span>
+            <div class="content">
+              <ul>
+                <li><strong><code>async def</code> + <code>await</code></strong> — only inside async functions.</li>
+                <li><strong>The event loop</strong> — one thread, switching when waiting on I/O.</li>
+                <li><strong><code>asyncio.gather()</code></strong> — run many coroutines in parallel.</li>
+                <li><strong><code>aiohttp</code></strong> — async HTTP. The async cousin of <code>requests</code>.</li>
+                <li><strong>Sync vs async</strong> — never mix without <code>asyncio.to_thread()</code>.</li>
+                <li><strong>Cancellation &amp; timeouts</strong> — <code>asyncio.wait_for()</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="day-section is-code">
+            <span class="label">💻 Code</span>
+            <div class="content">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="filename">fetch_many.py</span>
+                  <button class="copy-btn">Copy</button>
+                </div>
+<pre><span class="kw">import</span> asyncio, aiohttp
+
+<span class="kw">async def</span> <span class="fn">fetch</span>(session, url: <span class="kw">str</span>) -&gt; <span class="kw">dict</span>:
+    <span class="kw">async with</span> session.<span class="fn">get</span>(url, timeout=<span class="num">10</span>) <span class="kw">as</span> r:
+        <span class="kw">return</span> <span class="kw">await</span> r.<span class="fn">json</span>()
+
+<span class="kw">async def</span> <span class="fn">main</span>():
+    urls = [<span class="str">f"https://jsonplaceholder.typicode.com/posts/{i}"</span> <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">11</span>)]
+
+    <span class="kw">async with</span> aiohttp.<span class="fn">ClientSession</span>() <span class="kw">as</span> session:
+        tasks = [<span class="fn">fetch</span>(session, u) <span class="kw">for</span> u <span class="kw">in</span> urls]
+        results = <span class="kw">await</span> asyncio.<span class="fn">gather</span>(*tasks)
+
+    <span class="kw">for</span> r <span class="kw">in</span> results:
+        <span class="fn">print</span>(r[<span class="str">"title"</span>])
+
+asyncio.<span class="fn">run</span>(<span class="fn">main</span>())</pre>
+              </div>
+              <p style="margin-top: 1rem;">Run this. Then change it to fetch sequentially and time both. The difference is the lesson.</p>
+            </div>
+          </div>
+
+          <div class="day-section is-practice">
+            <span class="label">🎯 Practice</span>
+            <div class="content">
+              <p>Take yesterday's <code>get_weather</code> function and async-ify it. Then write <code>get_weather_many(cities)</code> that fetches 20 cities concurrently with <code>gather</code>. Time it vs sequential — should be ~20× faster.</p>
+
+              <div class="sidenote">
+                FastAPI route handlers can be <code>async def</code>. So can OpenAI SDK calls (<code>await client.chat.completions.create(...)</code>). You'll thank yourself for learning this today.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div>
+              <div class="ck">Takeaway</div>
+              <p>Async isn't about speed — it's about not blocking on I/O. Use it whenever you wait on a network, file, or database.</p>
+            </div>
+          </div>
+
+          <div class="day-actions">
+            <button class="check-btn" data-day="4"><span class="box"></span><span class="txt">Mark complete</span></button>
+            <a href="#day-5" class="btn-text">Next: Day 5 →</a>
+          </div>
+
+        </div></div>
+      </article>
+
+      <!-- DAY 5 -->
+      <article class="day" id="day-5" data-day="5">
+        <header class="day-head">
+          <div class="day-num"><small>Day</small>05</div>
+          <div class="day-title">
+            <h3>File &amp; Workflow Automation</h3>
+            <div class="tags"><span>pandas</span><span>openpyxl</span><span>pathlib</span></div>
+          </div>
+          <div class="day-status">Not started</div>
+        </header>
+        <div class="day-body"><div class="day-body-inner">
+
+          <div class="day-section is-concept">
+            <span class="label">💡 Concept</span>
+            <div class="content">
+              <p>There is an enormous market — bigger than chatbots — for "scripts that do the boring thing someone does every Monday morning." Excel reports, file renaming, CSV merging, folder organising. The skill barrier is low. The value is high. AI sits on top of it.</p>
+              <p>Pandas and <code>pathlib</code> together cover most of it. Add <code>openpyxl</code> for styled Excel output and you can replace an analyst's whole morning routine in 60 lines.</p>
+            </div>
+          </div>
+
+          <div class="day-section is-learn">
+            <span class="label">📚 Learn</span>
+            <div class="content">
+              <ul>
+                <li><strong>pathlib.Path</strong> — modern file paths. Forget <code>os.path</code>.</li>
+                <li><strong>pandas basics</strong> — <code>read_csv</code>, <code>read_excel</code>, <code>groupby</code>, <code>pivot</code>, <code>to_excel</code>.</li>
+                <li><strong>openpyxl</strong> — write Excel with formatting, formulas, charts.</li>
+                <li><strong>glob &amp; pattern matching</strong> — process every <code>*.csv</code> in a folder.</li>
+                <li><strong>Scheduling</strong> — <code>cron</code>, Windows Task Scheduler, or <code>APScheduler</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="day-section is-code">
+            <span class="label">💻 Code</span>
+            <div class="content">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="filename">monthly_report.py</span>
+                  <button class="copy-btn">Copy</button>
+                </div>
+<pre><span class="kw">from</span> pathlib <span class="kw">import</span> Path
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">from</span> openpyxl.styles <span class="kw">import</span> Font, PatternFill
+
+INBOX = <span class="fn">Path</span>(<span class="str">"sales_data"</span>)
+OUTPUT = <span class="fn">Path</span>(<span class="str">"report.xlsx"</span>)
+
+<span class="com"># 1. Read &amp; concat every CSV</span>
+frames = [pd.<span class="fn">read_csv</span>(p) <span class="kw">for</span> p <span class="kw">in</span> INBOX.<span class="fn">glob</span>(<span class="str">"*.csv"</span>)]
+df = pd.<span class="fn">concat</span>(frames, ignore_index=<span class="kw">True</span>)
+
+<span class="com"># 2. Summarise by region</span>
+summary = (df.<span class="fn">groupby</span>(<span class="str">"region"</span>)[<span class="str">"revenue"</span>]
+             .<span class="fn">agg</span>([<span class="str">"sum"</span>, <span class="str">"mean"</span>, <span class="str">"count"</span>])
+             .<span class="fn">round</span>(<span class="num">2</span>))
+
+<span class="com"># 3. Write a styled Excel</span>
+<span class="kw">with</span> pd.<span class="fn">ExcelWriter</span>(OUTPUT, engine=<span class="str">"openpyxl"</span>) <span class="kw">as</span> writer:
+    summary.<span class="fn">to_excel</span>(writer, sheet_name=<span class="str">"Summary"</span>)
+    ws = writer.sheets[<span class="str">"Summary"</span>]
+    <span class="kw">for</span> cell <span class="kw">in</span> ws[<span class="num">1</span>]:
+        cell.font = <span class="fn">Font</span>(bold=<span class="kw">True</span>, color=<span class="str">"FFFFFF"</span>)
+        cell.fill = <span class="fn">PatternFill</span>(<span class="str">"solid"</span>, fgColor=<span class="str">"1a1916"</span>)</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-section is-practice">
+            <span class="label">🎯 Practice</span>
+            <div class="content">
+              <p>Pick a real folder on your computer — Downloads, screenshots, anything messy. Write a script that organises it into subfolders by file type or date. Run it. Feel the satisfaction. <em>That's the loop.</em></p>
+
+              <div class="sidenote">
+                Always work on a copy. The first time you run a file-mover script, it will delete something you wanted. The second time, you'll have learned.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div>
+              <div class="ck">Takeaway</div>
+              <p>Automation is selling time back to people. AI just makes the script smarter — but the script comes first.</p>
+            </div>
+          </div>
+
+          <div class="day-actions">
+            <button class="check-btn" data-day="5"><span class="box"></span><span class="txt">Mark complete</span></button>
+            <a href="#day-6" class="btn-text">Next: Day 6 →</a>
+          </div>
+
+        </div></div>
+      </article>
+
+      <!-- DAY 6 -->
+      <article class="day" id="day-6" data-day="6">
+        <header class="day-head">
+          <div class="day-num"><small>Day</small>06</div>
+          <div class="day-title">
+            <h3>Web Scraping</h3>
+            <div class="tags"><span>BeautifulSoup</span><span>requests</span><span>CSV</span></div>
+          </div>
+          <div class="day-status">Not started</div>
+        </header>
+        <div class="day-body"><div class="day-body-inner">
+
+          <div class="day-section is-concept">
+            <span class="label">💡 Concept</span>
+            <div class="content">
+              <p>Scraping is how you get data when there's no API. Done responsibly — slowly, respecting <code>robots.txt</code>, not slamming the server — it's a superpower. Half of "AI side projects" begin with "I scraped a site and pointed an LLM at it."</p>
+              <p>BeautifulSoup parses the HTML; <code>requests</code> fetches it. Two libraries. That's it.</p>
+            </div>
+          </div>
+
+          <div class="day-section is-learn">
+            <span class="label">📚 Learn</span>
+            <div class="content">
+              <ul>
+                <li><strong>HTML structure</strong> — read DevTools, find selectors.</li>
+                <li><strong>BeautifulSoup</strong> — <code>find</code>, <code>find_all</code>, <code>select</code> with CSS selectors.</li>
+                <li><strong>Pagination</strong> — loop through pages safely with <code>time.sleep()</code>.</li>
+                <li><strong>Headers &amp; user-agent</strong> — pretend to be a normal browser.</li>
+                <li><strong>Saving to CSV</strong> — <code>pd.DataFrame(rows).to_csv(...)</code>.</li>
+                <li><strong>Ethics</strong> — <code>robots.txt</code>, rate-limiting, ToS. Don't be a jerk.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="day-section is-code">
+            <span class="label">💻 Code</span>
+            <div class="content">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="filename">scrape_books.py</span>
+                  <button class="copy-btn">Copy</button>
+                </div>
+<pre><span class="kw">import</span> requests, time
+<span class="kw">from</span> bs4 <span class="kw">import</span> BeautifulSoup
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+BASE = <span class="str">"http://books.toscrape.com/catalogue/page-{}.html"</span>
+rows = []
+
+<span class="kw">for</span> page <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>):
+    r = requests.<span class="fn">get</span>(BASE.<span class="fn">format</span>(page), timeout=<span class="num">10</span>)
+    soup = <span class="fn">BeautifulSoup</span>(r.text, <span class="str">"html.parser"</span>)
+
+    <span class="kw">for</span> book <span class="kw">in</span> soup.<span class="fn">select</span>(<span class="str">"article.product_pod"</span>):
+        rows.<span class="fn">append</span>({
+            <span class="str">"title"</span>: book.h3.a[<span class="str">"title"</span>],
+            <span class="str">"price"</span>: book.<span class="fn">select_one</span>(<span class="str">".price_color"</span>).text,
+            <span class="str">"stock"</span>: book.<span class="fn">select_one</span>(<span class="str">".availability"</span>).text.<span class="fn">strip</span>(),
+        })
+
+    time.<span class="fn">sleep</span>(<span class="num">1</span>)   <span class="com"># be polite</span>
+
+pd.<span class="fn">DataFrame</span>(rows).<span class="fn">to_csv</span>(<span class="str">"books.csv"</span>, index=<span class="kw">False</span>)</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-section is-practice">
+            <span class="label">🎯 Practice</span>
+            <div class="content">
+              <p>Scrape one site you actually care about — Hacker News front page, a recipe blog, anything. Save the results to CSV. Tomorrow you'll point an LLM at this kind of file.</p>
+
+              <div class="sidenote">
+                If a site has an API, use the API. Scraping is the fallback, not the default. And always check <code>/robots.txt</code> first.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div>
+              <div class="ck">Takeaway</div>
+              <p>Scraping → CSV → LLM is the pipeline behind half the AI side projects on GitHub. Today you learn the first hop.</p>
+            </div>
+          </div>
+
+          <div class="day-actions">
+            <button class="check-btn" data-day="6"><span class="box"></span><span class="txt">Mark complete</span></button>
+            <a href="#day-7" class="btn-text">Next: Day 7 →</a>
+          </div>
+
+        </div></div>
+      </article>
+
+      <!-- DAY 7 -->
+      <article class="day" id="day-7" data-day="7">
+        <header class="day-head">
+          <div class="day-num"><small>Day</small>07</div>
+          <div class="day-title">
+            <h3>Mini Project · AI Research Assistant 🎉</h3>
+            <div class="tags"><span>Integration</span><span>CLI</span><span>OpenAI</span></div>
+          </div>
+          <div class="day-status">Not started</div>
+        </header>
+        <div class="day-body"><div class="day-body-inner">
+
+          <div class="day-section is-brief">
+            <span class="label">📌 Brief</span>
+            <div class="content">
+              <p>First week, first ship. Combine everything from days 1–6 into a CLI tool: scrape a few articles on a topic, summarise each with an LLM, save the result. Small, complete, deployable.</p>
+              <p>Don't over-engineer it. One file, maybe two. The point is to feel the whole pipeline once.</p>
+            </div>
+          </div>
+
+          <div class="day-section is-learn">
+            <span class="label">📚 Scope</span>
+            <div class="content">
+              <ul>
+                <li><strong>Input</strong> — a topic string from the command line.</li>
+                <li><strong>Step 1</strong> — fetch top 5 results from a search API (or scrape).</li>
+                <li><strong>Step 2</strong> — for each, fetch &amp; clean the article text.</li>
+                <li><strong>Step 3</strong> — call OpenAI to summarise each in 3 bullets.</li>
+                <li><strong>Step 4</strong> — write everything to a <code>research_&lt;topic&gt;.md</code> file.</li>
+                <li><strong>Stretch</strong> — make steps 2 &amp; 3 async with <code>gather()</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="day-section is-code">
+            <span class="label">💻 Sketch</span>
+            <div class="content">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="filename">research.py · skeleton</span>
+                  <button class="copy-btn">Copy</button>
+                </div>
+<pre><span class="kw">import</span> asyncio
+<span class="kw">from</span> openai <span class="kw">import</span> AsyncOpenAI
+
+client = <span class="fn">AsyncOpenAI</span>()
+
+<span class="kw">async def</span> <span class="fn">summarise</span>(text: <span class="kw">str</span>) -&gt; <span class="kw">str</span>:
+    r = <span class="kw">await</span> client.chat.completions.<span class="fn">create</span>(
+        model=<span class="str">"gpt-4o-mini"</span>,
+        messages=[
+            {<span class="str">"role"</span>: <span class="str">"system"</span>, <span class="str">"content"</span>: <span class="str">"Summarise in 3 bullet points."</span>},
+            {<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: text[:<span class="num">8000</span>]},
+        ],
+    )
+    <span class="kw">return</span> r.choices[<span class="num">0</span>].message.content
+
+<span class="kw">async def</span> <span class="fn">research</span>(topic: <span class="kw">str</span>):
+    urls = <span class="kw">await</span> <span class="fn">search</span>(topic)            <span class="com"># you write</span>
+    texts = <span class="kw">await</span> asyncio.<span class="fn">gather</span>(*[<span class="fn">fetch_clean</span>(u) <span class="kw">for</span> u <span class="kw">in</span> urls])
+    summaries = <span class="kw">await</span> asyncio.<span class="fn">gather</span>(*[<span class="fn">summarise</span>(t) <span class="kw">for</span> t <span class="kw">in</span> texts])
+
+    <span class="kw">with</span> <span class="fn">open</span>(<span class="str">f"research_{topic}.md"</span>, <span class="str">"w"</span>) <span class="kw">as</span> f:
+        <span class="kw">for</span> url, summary <span class="kw">in</span> <span class="fn">zip</span>(urls, summaries):
+            f.<span class="fn">write</span>(<span class="str">f"## {url}\n\n{summary}\n\n---\n\n"</span>)
+
+asyncio.<span class="fn">run</span>(<span class="fn">research</span>(<span class="str">"AI agents"</span>))</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-section is-ship">
+            <span class="label">🚀 Ship</span>
+            <div class="content">
+              <p>Push it to a public GitHub repo today. Write a 5-line README with a screenshot of the output. Post the link on LinkedIn with one sentence: <em>"Day 7 of building 21 days of AI projects."</em> That's how you start a public build log.</p>
+
+              <div class="sidenote">
+                Don't wait to feel ready. The repo with two typos shipped today beats the perfect repo never published.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div>
+              <div class="ck">Takeaway</div>
+              <p>You just built a thing that does in 60 seconds what a human does in two hours. Welcome to the actual work.</p>
+            </div>
+          </div>
+
+          <div class="day-actions">
+            <button class="check-btn" data-day="7"><span class="box"></span><span class="txt">Mark complete</span></button>
+            <a href="week-2.html" class="btn-text">Begin Week 2 →</a>
+          </div>
+
+        </div></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="col">
+      <div class="footer-brand">
+        <span class="star">✦</span>
+        Sarita Gomi
+      </div>
+      <p class="footer-tag">A roadmap for engineers who would rather ship one real AI product than watch a hundred tutorials about it.</p>
+    </div>
+    <div class="col">
+      <h5>The Plan</h5>
+      <ul>
+        <li><a href="week-1.html">Week 1 · Python</a></li>
+        <li><a href="week-2.html">Week 2 · AI APIs</a></li>
+        <li><a href="week-3.html">Week 3 · Ship It</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h5>Tools</h5>
+      <ul>
+        <li><a href="#" id="resetBtn">Reset progress</a></li>
+        <li><a href="#" onclick="document.getElementById('studyBtn').click();return false;">Toggle study mode</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h5>Made with</h5>
+      <ul>
+        <li>Outfit + DM Sans</li>
+        <li>Plain HTML &amp; CSS</li>
+        <li>Designed in 2026</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>Curated &amp; designed by Sarita Gomi</div>
+    <div>© 2026 · All rights reserved</div>
+  </div>
+</footer>
+
+<div class="study-banner">
+  <span>Study Mode</span>
+  <button id="exitStudy">Exit</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

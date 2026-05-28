@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Week 2 · AI APIs, RAG &amp; Agents — The AI Roadmap</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff5d8f'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-size='62' font-family='system-ui' font-weight='900' fill='white'%3E2%3C/text%3E%3C/svg%3E" />
+</head>
+<body data-week="2">
+
+<div class="global-watermark"><span>Sarita Gomi</span></div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav class="nav">
+    <a href="index.html" class="nav-brand">
+      <span class="star">✦</span>
+      <span>Roadmap</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="week-1.html">Week 1</a>
+      <a href="week-2.html" class="active">Week 2</a>
+      <a href="week-3.html">Week 3</a>
+      <a href="resources.html">Resources</a>
+    </div>
+    <div class="nav-tools">
+      <button id="expandAll" title="Expand all"><span class="label"><span class="txt">Expand all</span></span></button>
+      <button id="studyBtn" title="Study mode">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+        <span class="label">Study</span>
+      </button>
+    </div>
+  </nav>
+  <div class="progress-line"><div class="track"><div class="progress-bar"></div></div></div>
+</div>
+
+<!-- WEEK HERO -->
+<section class="week-hero" data-week="2">
+  <div class="container">
+    <div class="hero-eyebrow fade-in delay-1">
+      <span class="chip pink"><span class="dot"></span>Week 2 · Days 8 — 14</span>
+    </div>
+
+    <div class="header-row fade-in delay-2">
+      <div class="week-badge">2</div>
+      <div style="flex: 1; min-width: 250px;">
+        <h1>AI APIs, RAG &amp;<br><span class="accent">the Agent Pattern.</span></h1>
+        <p class="lead">The brain. OpenAI, prompting, structured outputs, LangChain, retrieval, tool-calling agents — the seven patterns underneath every modern AI product. Learn them once, recognise them everywhere.</p>
+      </div>
+    </div>
+
+    <div class="week-progress fade-in delay-3">
+      <span class="label">Days</span>
+      <span class="dot" data-day="8">8</span>
+      <span class="dot" data-day="9">9</span>
+      <span class="dot" data-day="10">10</span>
+      <span class="dot" data-day="11">11</span>
+      <span class="dot" data-day="12">12</span>
+      <span class="dot" data-day="13">13</span>
+      <span class="dot" data-day="14">14</span>
+    </div>
+  </div>
+</section>
+
+<!-- DAYS -->
+<section>
+  <div class="container">
+    <div class="days">
+
+      <!-- DAY 8 -->
+      <article class="day" id="day-8" data-day="8">
+        <header class="day-head">
+          <div class="day-num"><small>Day</small>08</div>
+          <div class="day-title">
+            <h3>OpenAI API · The First Call</h3>
+            <div class="tags"><span>Chat</span><span>Streaming</span><span>Tokens</span></div>
+          </div>
+          <div class="day-status">Not started</div>
+        </header>
+        <div class="day-body"><div class="day-body-inner">
+
+          <div class="day-section is-concept">
+            <span class="label">💡 Concept</span>
+            <div class="content">
+              <p>Every AI app you'll build starts with the same nine lines: import the SDK, create a client, call <code>chat.completions.create</code> with a list of messages, read the response. Get fluent in this today and the rest of the week is variations on a theme.</p>
+              <p>Streaming is the second skill — printing tokens as they arrive instead of waiting for the full reply. It's what makes ChatGPT feel alive.</p>
+            </div>
+          </div>
+
+          <div class="day-section is-learn">
+            <span class="label">📚 Learn</span>
+            <div class="content">
+              <ul>
+                <li><strong>The messages list</strong> — system, user, assistant turns.</li>
+                <li><strong>Model choice</strong> — <code>gpt-4o-mini</code> for cheap, <code>gpt-4o</code> for quality.</li>
+                <li><strong>Temperature</strong> — 0 for deterministic, 1 for creative. Most apps want 0.3–0.7.</li>
+                <li><strong>Streaming</strong> — <code>stream=True</code> and iterate over chunks.</li>
+                <li><strong>Tokens &amp; pricing</strong> — input cheap, output expensive. Check before scaling.</li>
+                <li><strong>Anthropic too</strong> — same shape, different SDK. Worth knowing.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="day-section is-code">
+            <span class="label">💻 Code</span>
+            <div class="content">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="filename">chat_stream.py</span>
+                  <button class="copy-btn">Copy</button>
+                </div>
+<pre><span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+
+client = <span class="fn">OpenAI</span>()   <span class="com"># reads OPENAI_API_KEY from env</span>
+
+messages = [
+    {<span class="str">"role"</span>: <span class="str">"system"</span>, <span class="str">"content"</span>: <span class="str">"You are a concise, witty assistant."</span>},
+]
+
+<span class="kw">while</span> <span class="kw">True</span>:
+    user = <span class="fn">input</span>(<span class="str">"You: "</span>)
+    <span class="kw">if</span> user.<span class="fn">lower</span>() <span class="kw">in</span> (<span class="str">"exit"</span>, <span class="str">"quit"</span>): <span class="kw">break</span>
+    messages.<span class="fn">append</span>({<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: user})
+
+    <span class="fn">print</span>(<span class="str">"AI: "</span>, end=<span class="str">""</span>, flush=<span class="kw">True</span>)
+    stream = client.chat.completions.<span class="fn">create</span>(
+        model=<span class="str">"gpt-4o-mini"</span>,
+        messages=messages,
+        temperature=<span class="num">0.6</span>,
+        stream=<span class="kw">True</span>,
+    )
+
+    reply = <span class="str">""</span>
+    <span class="kw">for</span> chunk <span class="kw">in</span> stream:
+        delta = chunk.choices[<span class="num">0</span>].delta.content <span class="kw">or</span> <span class="str">""</span>
+        <span class="fn">print</span>(delta, end=<span class="str">""</span>, flush=<span class="kw">True</span>)
+        reply += delta
+
+    <span class="fn">print</span>()
+    messages.<span class="fn">append</span>({<span class="str">"role"</span>: <span class="str">"assistant"</span>, <span class="str">"content"</span>: reply})</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-section is-practice">
+            <span class="label">🎯 Practice</span>
+            <div class="content">
+              <p>Build a CLI chatbot with a persona of your choice — pirate, formal British butler, sarcastic teen. Add a <code>/clear</code> command that resets history. Add a <code>/save</code> command that writes the chat to a file.</p>
+
+              <div class="sidenote">
+                Keep an eye on <code>usage.prompt_tokens</code> and <code>usage.completion_tokens</code> in the response. They are how surprise bills happen.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div>
+              <div class="ck">Takeaway</div>
+              <p>If you can stream a chat reply token-by-token, you understand the engine behind every AI product on the market today.</p>
+            </div>
+          </div>
+
+          <div class="day-actions">
+            <button class="check-btn" data-day="8"><span class="box"></span><span class="txt">Mark complete</span></button>
+            <a href="#day-9" class="btn-text">Next: Day 9 →</a>
+          </div>
+
+        </div></div>
+      </article>
+
+      <!-- DAY 9 -->
+      <article class="day" id="day-9" data-day="9">
+        <header class="day-head">
+          <div class="day-num"><small>Day</small>09</div>
+          <div class="day-title">
+            <h3>Prompt Engineering · Real, Not Mystical</h3>
+            <div class="tags"><span>Prompts</span><span>JSON mode</span><span>Few-shot</span></div>
+          </div>
+          <div class="day-status">Not started</div>
+        </header>
+        <div class="day-body"><div class="day-body-inner">
+
+          <div class="day-section is-concept">
+            <span class="label">💡 Concept</span>
+            <div class="content">
+              <p>"Prompt engineering" was oversold in 2023 and undersold in 2026. The truth: a few specific techniques produce dramatically better outputs, and the rest is folk wisdom. Today is the few that matter.</p>
+              <p>You'll also learn JSON mode — forcing the model to return parseable structured data. This is how AI features connect to the rest of your code.</p>
+            </div>
+          </div>
+
+          <div class="day-section is-learn">
+            <span class="label">📚 Learn</span>
+            <div class="content">
+              <ul>
+                <li><strong>Be specific in the system prompt</strong> — role, constraints, format, audience.</li>
+                <li><strong>Few-shot examples</strong> — show 2–3 examples of input → output.</li>
+                <li><strong>Chain-of-thought prompts</strong> — "think step by step" still works.</li>
+                <li><strong>JSON mode</strong> — <code>response_format={"type": "json_object"}</code></li>
+                <li><strong>Structured outputs</strong> — pair with Pydantic for typed responses.</li>
+                <li><strong>What doesn't work</strong> — politeness, threats, "you are an expert in X" alone.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="day-section is-code">
+            <span class="label">💻 Code</span>
+            <div class="content">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="filename">email_gen.py</span>
+                  <button class="copy-btn">Copy</button>
+                </div>
+<pre><span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+<span class="kw">import</span> json
+
+client = <span class="fn">OpenAI</span>()
+
+SYSTEM = <span class="str">"""You write professional email drafts.
+Always respond with JSON:
+  { "subject": str, "body": str, "tone": "formal" | "casual" }
+Keep bodies under 80 words. No greetings beyond 'Hi [name],'."""</span>
+
+<span class="kw">def</span> <span class="fn">draft_email</span>(brief: <span class="kw">str</span>) -&gt; <span class="kw">dict</span>:
+    r = client.chat.completions.<span class="fn">create</span>(
+        model=<span class="str">"gpt-4o-mini"</span>,
+        response_format={<span class="str">"type"</span>: <span class="str">"json_object"</span>},
+        messages=[
+            {<span class="str">"role"</span>: <span class="str">"system"</span>, <span class="str">"content"</span>: SYSTEM},
+            {<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: brief},
+        ],
+    )
+    <span class="kw">return</span> json.<span class="fn">loads</span>(r.choices[<span class="num">0</span>].message.content)
+
+email = <span class="fn">draft_email</span>(<span class="str">"Apologise to client for delay, promise delivery Friday"</span>)
+<span class="fn">print</span>(email[<span class="str">"subject"</span>])</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-section is-practice">
+            <span class="label">🎯 Practice</span>
+            <div class="content">
+              <p>Write three different system prompts for the same task — say, summarising news. Compare the outputs. Notice that "summarise this article" is a vague brief; "summarise as three bullets, max 15 words each, for a busy engineer" is a useful one.</p>
+
+              <div class="sidenote">
+                Save your best prompts in a <code>prompts/</code> folder in every repo. Treat them like source code — version, review, iterate.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div>
+              <div class="ck">Takeaway</div>
+              <p>Specificity beats cleverness. The boring prompt with constraints, examples, and a format spec wins every time.</p>
+            </div>
+          </div>
+
+          <div class="day-actions">
+            <button class="check-btn" data-day="9"><span class="box"></span><span class="txt">Mark complete</span></button>
+            <a href="#day-10" class="btn-text">Next: Day 10 →</a>
+          </div>
+
+        </div></div>
+      </article>
+
+      <!-- DAY 10 -->
+      <article class="day" id="day-10" data-day="10">
+        <header class="day-head">
+          <div class="day-num"><small>Day</small>10</div>
+          <div class="day-title">
+            <h3>Build Three AI Tools</h3>
+            <div class="tags"><span>Patterns</span><span>Pydantic</span><span>CLI</span></div>
+          </div>
+          <div class="day-status">Not started</div>
+        </header>
+        <div class="day-body"><div class="day-body-inner">
+
+          <div class="day-section is-concept">
+            <span class="label">💡 Concept</span>
+            <div class="content">
+              <p>Repetition burns the pattern in. Today you'll build three small tools — each one is the same skeleton: input → prompt → call → parse → output. Different surface, identical shape.</p>
+              <p>Pick any three: grammar checker, meeting-notes summariser, code explainer, regex generator, SQL query helper. The point is to build, not to plan.</p>
+            </div>
+          </div>
+
+          <div class="day-section is-learn">
+            <span class="label">📚 Learn</span>
+            <div class="content">
+              <ul>
+                <li><strong>Pydantic models</strong> — schema-validate LLM outputs.</li>
+                <li><strong>Retry on parse failure</strong> — LLMs sometimes return broken JSON. Retry once.</li>
+                <li><strong>argparse / typer</strong> — pretty CLI flags in 5 lines.</li>
+                <li><strong>Logging vs printing</strong> — <code>logging.info()</code> over <code>print()</code> in real tools.</li>
+                <li><strong>Costs</strong> — count tokens before unleashing a loop.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="day-section is-code">
+            <span class="label">💻 Code</span>
+            <div class="content">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="filename">grammar.py</span>
+                  <button class="copy-btn">Copy</button>
+                </div>
+<pre><span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+<span class="kw">from</span> pydantic <span class="kw">import</span> BaseModel
+<span class="kw">import</span> sys
+
+<span class="kw">class</span> <span class="fn">Correction</span>(BaseModel):
+    corrected: <span class="kw">str</span>
+    changes: <span class="kw">list</span>[<span class="kw">str</span>]
+    score: <span class="kw">int</span>
+
+client = <span class="fn">OpenAI</span>()
+
+<span class="kw">def</span> <span class="fn">check</span>(text: <span class="kw">str</span>) -&gt; Correction:
+    r = client.chat.completions.<span class="fn">create</span>(
+        model=<span class="str">"gpt-4o-mini"</span>,
+        response_format={<span class="str">"type"</span>: <span class="str">"json_object"</span>},
+        messages=[
+            {<span class="str">"role"</span>: <span class="str">"system"</span>, <span class="str">"content"</span>: <span class="str">"""Fix grammar &amp; flow.
+Return JSON: { "corrected": str, "changes": [str], "score": 0-100 }"""</span>},
+            {<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: text},
+        ],
+    )
+    <span class="kw">return</span> Correction.<span class="fn">model_validate_json</span>(r.choices[<span class="num">0</span>].message.content)</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-section is-practice">
+            <span class="label">🎯 Practice</span>
+            <div class="content">
+              <p>Build two more in the same shape. A meeting-notes summariser (input: transcript, output: bullets + action items + sentiment). A code explainer (input: code snippet, output: plain-English summary + complexity).</p>
+
+              <div class="sidenote">
+                After building three, you'll notice you're copying the same scaffold. That feeling — <em>this should be a function</em> — is the seed of every framework you'll write later.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div>
+              <div class="ck">Takeaway</div>
+              <p>Every AI tool is: validate input → call LLM with structured prompt → parse output. Master the skeleton; the muscle comes free.</p>
+            </div>
+          </div>
+
+          <div class="day-actions">
+            <button class="check-btn" data-day="10"><span class="box"></span><span class="txt">Mark complete</span></button>
+            <a href="#day-11" class="btn-text">Next: Day 11 →</a>
+          </div>
+
+        </div></div>
+      </article>
+
+      <!-- DAY 11 -->
+      <article class="day" id="day-11" data-day="11">
+        <header class="day-head">
+          <div class="day-num"><small>Day</small>11</div>
+          <div class="day-title">
+            <h3>LangChain · Chains &amp; LCEL</h3>
+            <div class="tags"><span>LangChain</span><span>LCEL</span><span>Pipelines</span></div>
+          </div>
+          <div class="day-status">Not started</div>
+        </header>
+        <div class="day-body"><div class="day-body-inner">
+
+          <div class="day-section is-concept">
+            <span class="label">💡 Concept</span>
+            <div class="content">
+              <p>LangChain is controversial — some engineers love it, some find it over-abstracted. The truth: you should know it because every AI codebase you read at work will use it (or its descendants). Knowing it isn't the same as needing it.</p>
+              <p>The good part of LangChain is LCEL — the pipe-operator syntax that composes <em>prompt → model → parser</em> into one runnable.</p>
+            </div>
+          </div>
+
+          <div class="day-section is-learn">
+            <span class="label">📚 Learn</span>
+            <div class="content">
+              <ul>
+                <li><strong>Models</strong> — wrappers around OpenAI, Anthropic, etc.</li>
+                <li><strong>Prompt templates</strong> — string templates with named variables.</li>
+                <li><strong>Output parsers</strong> — strings, JSON, Pydantic.</li>
+                <li><strong>LCEL pipes</strong> — <code>prompt | model | parser</code></li>
+                <li><strong>Runnables</strong> — <code>.invoke()</code>, <code>.stream()</code>, <code>.batch()</code></li>
+                <li><strong>When NOT to use it</strong> — small projects with one or two LLM calls.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="day-section is-code">
+            <span class="label">💻 Code</span>
+            <div class="content">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="filename">summary_chain.py</span>
+                  <button class="copy-btn">Copy</button>
+                </div>
+<pre><span class="kw">from</span> langchain_openai <span class="kw">import</span> ChatOpenAI
+<span class="kw">from</span> langchain_core.prompts <span class="kw">import</span> ChatPromptTemplate
+<span class="kw">from</span> langchain_core.output_parsers <span class="kw">import</span> StrOutputParser
+
+prompt = ChatPromptTemplate.<span class="fn">from_messages</span>([
+    (<span class="str">"system"</span>, <span class="str">"Summarise the article in {n} bullets, max 12 words each."</span>),
+    (<span class="str">"user"</span>, <span class="str">"{article}"</span>),
+])
+
+model = <span class="fn">ChatOpenAI</span>(model=<span class="str">"gpt-4o-mini"</span>, temperature=<span class="num">0.3</span>)
+parser = <span class="fn">StrOutputParser</span>()
+
+chain = prompt | model | parser
+
+result = chain.<span class="fn">invoke</span>({
+    <span class="str">"n"</span>: <span class="num">3</span>,
+    <span class="str">"article"</span>: <span class="fn">open</span>(<span class="str">"article.txt"</span>).<span class="fn">read</span>(),
+})
+<span class="fn">print</span>(result)
+
+<span class="com"># Stream too:</span>
+<span class="kw">for</span> chunk <span class="kw">in</span> chain.<span class="fn">stream</span>({<span class="str">"n"</span>: <span class="num">3</span>, <span class="str">"article"</span>: <span class="str">"..."</span>}):
+    <span class="fn">print</span>(chunk, end=<span class="str">""</span>, flush=<span class="kw">True</span>)</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-section is-practice">
+            <span class="label">🎯 Practice</span>
+            <div class="content">
+              <p>Take yesterday's grammar tool and rebuild it in LangChain. Notice what's nicer (composability, streaming for free) and what's worse (more boilerplate, harder to debug). Form your own opinion.</p>
+
+              <div class="sidenote">
+                Read the source of one LangChain class today — start with <code>ChatPromptTemplate</code>. Realising it's "just Python" demystifies the whole library.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div>
+              <div class="ck">Takeaway</div>
+              <p>LangChain isn't magic — it's prompt + model + parser, piped together. Know the pattern; use the library only when it pulls weight.</p>
+            </div>
+          </div>
+
+          <div class="day-actions">
+            <button class="check-btn" data-day="11"><span class="box"></span><span class="txt">Mark complete</span></button>
+            <a href="#day-12" class="btn-text">Next: Day 12 →</a>
+          </div>
+
+        </div></div>
+      </article>
+
+      <!-- DAY 12 -->
+      <article class="day" id="day-12" data-day="12">
+        <header class="day-head">
+          <div class="day-num"><small>Day</small>12</div>
+          <div class="day-title">
+            <h3>RAG · Chat with a PDF</h3>
+            <div class="tags"><span>Embeddings</span><span>Chroma</span><span>Retrieval</span></div>
+          </div>
+          <div class="day-status">Not started</div>
+        </header>
+        <div class="day-body"><div class="day-body-inner">
+
+          <div class="day-section is-concept">
+            <span class="label">💡 Concept</span>
+            <div class="content">
+              <p>RAG — Retrieval-Augmented Generation — sounds fancy and is in fact straightforward. You chunk a document, embed each chunk into a vector, store the vectors, and when a question comes in, you fetch the most similar chunks and stuff them into the prompt.</p>
+              <p>Every "chat with my PDF" product is this. Every internal knowledge-base bot is this. The pattern is so common you'll write it from memory by day 14.</p>
+            </div>
+          </div>
+
+          <div class="day-section is-learn">
+            <span class="label">📚 Learn</span>
+            <div class="content">
+              <ul>
+                <li><strong>Chunking</strong> — split text into 500–1000 token pieces with overlap.</li>
+                <li><strong>Embeddings</strong> — <code>text-embedding-3-small</code>. One vector per chunk.</li>
+                <li><strong>Vector DB</strong> — ChromaDB locally, Pinecone or Qdrant in prod.</li>
+                <li><strong>Similarity search</strong> — find top-k chunks for a query.</li>
+                <li><strong>Stuffing the prompt</strong> — "Given these passages, answer..."</li>
+                <li><strong>Citations</strong> — return source chunk metadata in the response.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="day-section is-code">
+            <span class="label">💻 Code</span>
+            <div class="content">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="filename">chat_pdf.py</span>
+                  <button class="copy-btn">Copy</button>
+                </div>
+<pre><span class="kw">from</span> langchain_community.document_loaders <span class="kw">import</span> PyPDFLoader
+<span class="kw">from</span> langchain.text_splitter <span class="kw">import</span> RecursiveCharacterTextSplitter
+<span class="kw">from</span> langchain_openai <span class="kw">import</span> OpenAIEmbeddings, ChatOpenAI
+<span class="kw">from</span> langchain_community.vectorstores <span class="kw">import</span> Chroma
+
+<span class="com"># 1. Load &amp; split</span>
+docs = <span class="fn">PyPDFLoader</span>(<span class="str">"paper.pdf"</span>).<span class="fn">load</span>()
+splitter = <span class="fn">RecursiveCharacterTextSplitter</span>(chunk_size=<span class="num">800</span>, chunk_overlap=<span class="num">100</span>)
+chunks = splitter.<span class="fn">split_documents</span>(docs)
+
+<span class="com"># 2. Embed &amp; store</span>
+db = Chroma.<span class="fn">from_documents</span>(chunks, <span class="fn">OpenAIEmbeddings</span>(model=<span class="str">"text-embedding-3-small"</span>))
+
+<span class="com"># 3. Retrieve &amp; answer</span>
+llm = <span class="fn">ChatOpenAI</span>(model=<span class="str">"gpt-4o-mini"</span>)
+
+<span class="kw">def</span> <span class="fn">ask</span>(question: <span class="kw">str</span>) -&gt; <span class="kw">str</span>:
+    matches = db.<span class="fn">similarity_search</span>(question, k=<span class="num">4</span>)
+    context = <span class="str">"\n\n"</span>.<span class="fn">join</span>(m.page_content <span class="kw">for</span> m <span class="kw">in</span> matches)
+    prompt = <span class="str">f"""Use only the passages below to answer.
+If unsure, say so. Cite passages as [1], [2]...
+
+Passages:
+{context}
+
+Question: {question}"""</span>
+    <span class="kw">return</span> llm.<span class="fn">invoke</span>(prompt).content</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-section is-practice">
+            <span class="label">🎯 Practice</span>
+            <div class="content">
+              <p>Point it at a real document — a textbook chapter, a policy PDF, a research paper. Ask it five questions. Note where it gets things right and where it hallucinates. That gap is where engineering happens.</p>
+
+              <div class="sidenote">
+                Chunk size matters more than people admit. 500 is too short for technical writing. 2000 is too long for chat. 800–1200 is the sweet spot for most documents.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div>
+              <div class="ck">Takeaway</div>
+              <p>RAG = chunk → embed → store → retrieve → stuff → answer. Six steps. Memorise them; they will pay rent.</p>
+            </div>
+          </div>
+
+          <div class="day-actions">
+            <button class="check-btn" data-day="12"><span class="box"></span><span class="txt">Mark complete</span></button>
+            <a href="#day-13" class="btn-text">Next: Day 13 →</a>
+          </div>
+
+        </div></div>
+      </article>
+
+      <!-- DAY 13 -->
+      <article class="day" id="day-13" data-day="13">
+        <header class="day-head">
+          <div class="day-num"><small>Day</small>13</div>
+          <div class="day-title">
+            <h3>Agents &amp; Tool Calling</h3>
+            <div class="tags"><span>Function calling</span><span>Tools</span><span>Loops</span></div>
+          </div>
+          <div class="day-status">Not started</div>
+        </header>
+        <div class="day-body"><div class="day-body-inner">
+
+          <div class="day-section is-concept">
+            <span class="label">💡 Concept</span>
+            <div class="content">
+              <p>An "agent" is just an LLM in a loop that can call functions. You give it tools (Python functions described in JSON), it decides which to call, you run the function, you give the result back. Repeat until done.</p>
+              <p>That's it. No mystery. Most "agentic frameworks" are this loop with extra layers — useful for some cases, overkill for most.</p>
+            </div>
+          </div>
+
+          <div class="day-section is-learn">
+            <span class="label">📚 Learn</span>
+            <div class="content">
+              <ul>
+                <li><strong>Tools as JSON</strong> — name, description, parameter schema.</li>
+                <li><strong>The agent loop</strong> — call model → run tool → call model again.</li>
+                <li><strong>Stopping conditions</strong> — when does the agent decide it's done?</li>
+                <li><strong>Streaming tool calls</strong> — show progress as it works.</li>
+                <li><strong>Multiple tools</strong> — search, calculate, fetch, save.</li>
+                <li><strong>The OpenAI Agents SDK</strong> — official high-level wrapper, 2025+.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="day-section is-code">
+            <span class="label">💻 Code</span>
+            <div class="content">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="filename">tool_agent.py</span>
+                  <button class="copy-btn">Copy</button>
+                </div>
+<pre><span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+<span class="kw">import</span> json
+
+client = <span class="fn">OpenAI</span>()
+
+<span class="kw">def</span> <span class="fn">get_weather</span>(city: <span class="kw">str</span>) -&gt; <span class="kw">dict</span>:
+    <span class="kw">return</span> {<span class="str">"city"</span>: city, <span class="str">"temp"</span>: <span class="num">22</span>, <span class="str">"desc"</span>: <span class="str">"sunny"</span>}   <span class="com"># stub</span>
+
+tools = [{
+    <span class="str">"type"</span>: <span class="str">"function"</span>,
+    <span class="str">"function"</span>: {
+        <span class="str">"name"</span>: <span class="str">"get_weather"</span>,
+        <span class="str">"description"</span>: <span class="str">"Current weather for a city"</span>,
+        <span class="str">"parameters"</span>: {
+            <span class="str">"type"</span>: <span class="str">"object"</span>,
+            <span class="str">"properties"</span>: {<span class="str">"city"</span>: {<span class="str">"type"</span>: <span class="str">"string"</span>}},
+            <span class="str">"required"</span>: [<span class="str">"city"</span>],
+        },
+    },
+}]
+
+messages = [{<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: <span class="str">"What's the weather like in Lisbon?"</span>}]
+
+<span class="kw">while</span> <span class="kw">True</span>:
+    r = client.chat.completions.<span class="fn">create</span>(
+        model=<span class="str">"gpt-4o-mini"</span>, messages=messages, tools=tools)
+    msg = r.choices[<span class="num">0</span>].message
+    messages.<span class="fn">append</span>(msg)
+
+    <span class="kw">if</span> <span class="kw">not</span> msg.tool_calls:
+        <span class="fn">print</span>(msg.content); <span class="kw">break</span>
+
+    <span class="kw">for</span> call <span class="kw">in</span> msg.tool_calls:
+        args = json.<span class="fn">loads</span>(call.function.arguments)
+        result = <span class="fn">get_weather</span>(**args)
+        messages.<span class="fn">append</span>({
+            <span class="str">"role"</span>: <span class="str">"tool"</span>,
+            <span class="str">"tool_call_id"</span>: call.id,
+            <span class="str">"content"</span>: json.<span class="fn">dumps</span>(result),
+        })</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-section is-practice">
+            <span class="label">🎯 Practice</span>
+            <div class="content">
+              <p>Add two more tools — a calculator and a "search the web" stub. Ask the agent multi-step questions ("compare the population of Tokyo and Seoul as a percentage"). Watch which tools it picks. That moment when it chains calls correctly is the magic.</p>
+
+              <div class="sidenote">
+                Agents fail in interesting ways. Always log the full message history when debugging — half the bugs are the model making a sensible call you didn't expect.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div>
+              <div class="ck">Takeaway</div>
+              <p>An agent is a while-loop around tool calls. Strip away the marketing and you can build one in 50 lines — which is what you just did.</p>
+            </div>
+          </div>
+
+          <div class="day-actions">
+            <button class="check-btn" data-day="13"><span class="box"></span><span class="txt">Mark complete</span></button>
+            <a href="#day-14" class="btn-text">Next: Day 14 →</a>
+          </div>
+
+        </div></div>
+      </article>
+
+      <!-- DAY 14 -->
+      <article class="day" id="day-14" data-day="14">
+        <header class="day-head">
+          <div class="day-num"><small>Day</small>14</div>
+          <div class="day-title">
+            <h3>Major Project · AI Support Assistant 🎉</h3>
+            <div class="tags"><span>RAG</span><span>Tools</span><span>End-to-end</span></div>
+          </div>
+          <div class="day-status">Not started</div>
+        </header>
+        <div class="day-body"><div class="day-body-inner">
+
+          <div class="day-section is-brief">
+            <span class="label">📌 Brief</span>
+            <div class="content">
+              <p>Wrap the week into one real thing: an AI customer-support assistant that reads a company's help docs (RAG), answers questions accurately with citations, and uses tools — like "create_ticket" — when it can't help itself.</p>
+              <p>Pick a real product whose docs you can scrape — Stripe, Linear, Vercel, anything well-documented. Make the assistant feel like that company's own bot.</p>
+            </div>
+          </div>
+
+          <div class="day-section is-learn">
+            <span class="label">📚 Scope</span>
+            <div class="content">
+              <ul>
+                <li><strong>Ingest</strong> — scrape or load 20–50 pages of docs. Chunk &amp; embed.</li>
+                <li><strong>Retrieve</strong> — top-k search on every user query.</li>
+                <li><strong>Answer</strong> — grounded reply with bracketed citations.</li>
+                <li><strong>Tool</strong> — <code>create_support_ticket(title, body, urgency)</code>.</li>
+                <li><strong>Loop</strong> — agent decides: answer from docs, or create ticket?</li>
+                <li><strong>CLI for now</strong> — UI comes in Week 3.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="day-section is-code">
+            <span class="label">💻 Architecture</span>
+            <div class="content">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="filename">support_bot · structure</span>
+                  <button class="copy-btn">Copy</button>
+                </div>
+<pre><span class="com"># Files</span>
+support_bot/
+├── ingest.py        <span class="com"># scrape docs → chunks → Chroma</span>
+├── tools.py         <span class="com"># create_support_ticket, lookup_order</span>
+├── agent.py         <span class="com"># the loop: RAG → answer or call tool</span>
+├── cli.py           <span class="com"># entry point</span>
+└── prompts/
+    ├── system.md
+    └── examples.md
+
+<span class="com"># System prompt template</span>
+<span class="str">"""You are a support assistant for {company}.
+- ALWAYS search the docs first with retrieve_docs(query)
+- ANSWER with citations: "...because of X [1]."
+- If the answer isn't in the docs, call create_support_ticket
+- Never invent product behaviour"""</span></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-section is-ship">
+            <span class="label">🚀 Ship</span>
+            <div class="content">
+              <p>Push to GitHub. Record a 30-second demo (Loom or a GIF). Post a build log on LinkedIn: <em>"Day 14 / 21 — built an AI support agent that does RAG + tool calling end to end."</em> Link the repo. Wait for the DMs.</p>
+
+              <div class="sidenote">
+                This project alone, polished, is enough to anchor an "AI Engineer" line on your resume. Don't underestimate it.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div>
+              <div class="ck">Takeaway</div>
+              <p>RAG + tools + a system prompt = the architecture of every serious AI product shipped in 2026. You just built one.</p>
+            </div>
+          </div>
+
+          <div class="day-actions">
+            <button class="check-btn" data-day="14"><span class="box"></span><span class="txt">Mark complete</span></button>
+            <a href="week-3.html" class="btn-text">Begin Week 3 →</a>
+          </div>
+
+        </div></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="col">
+      <div class="footer-brand">
+        <span class="star">✦</span>
+        Sarita Gomi
+      </div>
+      <p class="footer-tag">A roadmap for engineers who would rather ship one real AI product than watch a hundred tutorials about it.</p>
+    </div>
+    <div class="col">
+      <h5>The Plan</h5>
+      <ul>
+        <li><a href="week-1.html">Week 1 · Python</a></li>
+        <li><a href="week-2.html">Week 2 · AI APIs</a></li>
+        <li><a href="week-3.html">Week 3 · Ship It</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h5>Tools</h5>
+      <ul>
+        <li><a href="#" id="resetBtn">Reset progress</a></li>
+        <li><a href="#" onclick="document.getElementById('studyBtn').click();return false;">Toggle study mode</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h5>Made with</h5>
+      <ul>
+        <li>Outfit + DM Sans</li>
+        <li>Plain HTML &amp; CSS</li>
+        <li>Designed in 2026</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>Curated &amp; designed by Sarita Gomi</div>
+    <div>© 2026 · All rights reserved</div>
+  </div>
+</footer>
+
+<div class="study-banner">
+  <span>Study Mode</span>
+  <button id="exitStudy">Exit</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

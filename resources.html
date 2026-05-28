@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Resources &amp; Toolkit — The AI Roadmap</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffc83d'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-size='62' font-family='system-ui' font-weight='900' fill='%231c1917'%3ER%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+<div class="global-watermark"><span>Sarita Gomi</span></div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav class="nav">
+    <a href="index.html" class="nav-brand">
+      <span class="star">✦</span>
+      <span>Roadmap</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="week-1.html">Week 1</a>
+      <a href="week-2.html">Week 2</a>
+      <a href="week-3.html">Week 3</a>
+      <a href="resources.html" class="active">Resources</a>
+    </div>
+    <div class="nav-tools">
+      <button id="studyBtn" title="Study mode">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+        <span class="label">Study</span>
+      </button>
+    </div>
+  </nav>
+  <div class="progress-line"><div class="track"><div class="progress-bar"></div></div></div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow fade-in delay-1">
+      <span class="chip yellow"><span class="dot"></span>The Toolkit</span>
+    </div>
+
+    <h1 class="fade-in delay-2">
+      The <span class="underline-curve">stack</span>,<br>
+      the <span class="accent-block">order</span>,<br>
+      the <span class="text-pink">links</span>.
+    </h1>
+
+    <p class="hero-lead fade-in delay-3">
+      Every technology you'll touch across 21 days, organised the way they actually compose in a real product. Read this once before you start, and again after Day 7 — different things will jump out.
+    </p>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="block">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="chip mint" style="margin-bottom: 1rem;"><span class="dot"></span>The Stack</span>
+        <h2>The four layers<br>of every AI product.</h2>
+      </div>
+      <div class="right">Master one layer at a time. Don't bounce between them — depth compounds, breadth distracts.</div>
+    </div>
+
+    <div class="stack-grid">
+      <div class="stack-card">
+        <div class="badge">Py</div>
+        <h4>Python &amp; Fundamentals</h4>
+        <p class="blurb">The language. The async runtime. The data layer. Without fluency here, every other layer is uphill.</p>
+        <ul>
+          <li>python 3.12+</li>
+          <li>asyncio + aiohttp</li>
+          <li>pydantic v2</li>
+          <li>pandas + openpyxl</li>
+          <li>BeautifulSoup + requests</li>
+          <li>typer or argparse</li>
+        </ul>
+      </div>
+
+      <div class="stack-card">
+        <div class="badge">AI</div>
+        <h4>AI &amp; LLMs</h4>
+        <p class="blurb">The brain. Models, prompts, retrieval, agents — the patterns that turn text into product behaviour.</p>
+        <ul>
+          <li>openai (gpt-4o family)</li>
+          <li>anthropic (claude)</li>
+          <li>langchain core + lcel</li>
+          <li>chromadb / pinecone</li>
+          <li>text-embedding-3-small</li>
+          <li>openai agents sdk</li>
+        </ul>
+      </div>
+
+      <div class="stack-card">
+        <div class="badge">Fe</div>
+        <h4>Frontend</h4>
+        <p class="blurb">The surface. Where your user actually meets the product. Slow ugly UIs kill smart features.</p>
+        <ul>
+          <li>next.js 15 (app router)</li>
+          <li>react 19</li>
+          <li>tailwind css v4</li>
+          <li>shadcn/ui</li>
+          <li>vercel ai sdk</li>
+          <li>readable streams api</li>
+        </ul>
+      </div>
+
+      <div class="stack-card">
+        <div class="badge">Be</div>
+        <h4>Backend &amp; Infra</h4>
+        <p class="blurb">The plumbing. APIs, auth, the database, the deployment. Boring, essential, separates demos from products.</p>
+        <ul>
+          <li>fastapi + uvicorn</li>
+          <li>sqlalchemy 2.0 (async)</li>
+          <li>postgresql + alembic</li>
+          <li>python-jose + passlib</li>
+          <li>docker + compose</li>
+          <li>render / railway / fly</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING ORDER -->
+<section class="block">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="chip pink" style="margin-bottom: 1rem;"><span class="dot"></span>The Order</span>
+        <h2>How the pieces<br>plug together.</h2>
+      </div>
+      <div class="right">Skip the order at your own risk. Each layer assumes the previous one is muscle memory.</div>
+    </div>
+
+    <div class="outcomes">
+      <div class="outcome">
+        <div class="emoji">1️⃣</div>
+        <h4>Python first</h4>
+        <p>Generators, async, type hints. Without these, every later library will feel like magic.</p>
+      </div>
+      <div class="outcome">
+        <div class="emoji">2️⃣</div>
+        <h4>HTTP &amp; APIs</h4>
+        <p>The OpenAI SDK is a thin wrapper over POST requests. Master <code>requests</code> first.</p>
+      </div>
+      <div class="outcome">
+        <div class="emoji">3️⃣</div>
+        <h4>One LLM, deeply</h4>
+        <p>Pick OpenAI. Use it for a week. Then comparing to Claude takes 20 minutes.</p>
+      </div>
+      <div class="outcome">
+        <div class="emoji">4️⃣</div>
+        <h4>Patterns, not libraries</h4>
+        <p>Build the agent loop by hand once. <em>Then</em> you can choose whether to use LangChain.</p>
+      </div>
+      <div class="outcome">
+        <div class="emoji">5️⃣</div>
+        <h4>Backend, then UI</h4>
+        <p>A FastAPI endpoint with streaming forces you to understand SSE. Then the frontend is mechanical.</p>
+      </div>
+      <div class="outcome">
+        <div class="emoji">6️⃣</div>
+        <h4>Ship early, ship often</h4>
+        <p>Deploy on Day 19, polish on Day 20, document on Day 21. <em>Always.</em> Shipping is a skill.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARGET -->
+<section class="block">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="chip lav" style="margin-bottom: 1rem;"><span class="dot"></span>The Target</span>
+        <h2>What you'll<br>be able to claim.</h2>
+      </div>
+      <div class="right">Skills you can demo live and answer technical questions about. No bluffing required.</div>
+    </div>
+
+    <div class="outcomes">
+      <div class="outcome">
+        <div class="emoji">🏗️</div>
+        <h4>Build an AI app end-to-end</h4>
+        <p>Frontend, backend, database, model layer. Alone. From scratch. In a week.</p>
+      </div>
+      <div class="outcome">
+        <div class="emoji">📚</div>
+        <h4>Add RAG to anything</h4>
+        <p>Point an LLM at a corpus of documents — PDF, Notion, Confluence — and get grounded answers.</p>
+      </div>
+      <div class="outcome">
+        <div class="emoji">🤖</div>
+        <h4>Wire tool-using agents</h4>
+        <p>Build the function-calling loop by hand. Recognise when an agent helps and when it just adds latency.</p>
+      </div>
+      <div class="outcome">
+        <div class="emoji">🚢</div>
+        <h4>Deploy real services</h4>
+        <p>Dockerise, push to Render or Fly, hook up a domain, secure with JWT. Done before lunch.</p>
+      </div>
+      <div class="outcome">
+        <div class="emoji">⚡</div>
+        <h4>Stream like a pro</h4>
+        <p>FastAPI <code>StreamingResponse</code> to Next.js <code>ReadableStream</code>. The pattern behind every chat UI.</p>
+      </div>
+      <div class="outcome">
+        <div class="emoji">💼</div>
+        <h4>Interview confidently</h4>
+        <p>Embedding dimensions. Chunk sizes. Why agents loop. Why temperature matters. You'll have lived these.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKMARKS -->
+<section class="block">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="chip peach" style="margin-bottom: 1rem;"><span class="dot"></span>Bookmarks</span>
+        <h2>The docs<br>worth keeping open.</h2>
+      </div>
+      <div class="right">Bookmark these once. Read each official quickstart end-to-end before reaching for tutorials.</div>
+    </div>
+
+    <div class="stack-grid">
+      <div class="stack-card">
+        <div class="badge">P</div>
+        <h4>Python &amp; Async</h4>
+        <p class="blurb">The first 4 pages of the official docs are better than any course.</p>
+        <ul>
+          <li>docs.python.org/3/tutorial</li>
+          <li>docs.python.org/3/library/asyncio</li>
+          <li>docs.pydantic.dev</li>
+          <li>pandas.pydata.org/docs</li>
+        </ul>
+      </div>
+
+      <div class="stack-card">
+        <div class="badge">L</div>
+        <h4>LLMs &amp; AI</h4>
+        <p class="blurb">Two SDKs, one orchestration framework, one vector DB. That's the whole AI dev surface.</p>
+        <ul>
+          <li>platform.openai.com/docs</li>
+          <li>docs.anthropic.com</li>
+          <li>python.langchain.com/docs</li>
+          <li>docs.trychroma.com</li>
+        </ul>
+      </div>
+
+      <div class="stack-card">
+        <div class="badge">B</div>
+        <h4>Backend &amp; DB</h4>
+        <p class="blurb">FastAPI + SQLAlchemy 2.0 + Postgres is the boring optimal Python backend stack.</p>
+        <ul>
+          <li>fastapi.tiangolo.com</li>
+          <li>docs.sqlalchemy.org/en/20</li>
+          <li>postgresql.org/docs</li>
+          <li>alembic.sqlalchemy.org</li>
+        </ul>
+      </div>
+
+      <div class="stack-card">
+        <div class="badge">F</div>
+        <h4>Frontend &amp; Deploy</h4>
+        <p class="blurb">Next.js for the UI, Vercel for the frontend, Render or Fly for the backend. Done.</p>
+        <ul>
+          <li>nextjs.org/docs</li>
+          <li>sdk.vercel.ai/docs</li>
+          <li>tailwindcss.com/docs</li>
+          <li>render.com/docs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER CLOSER -->
+<section>
+  <div class="container">
+    <div class="cta-card">
+      <div class="inner">
+        <h2>Frontend + Python + AI integration is <span class="hl">one of the strongest</span> combinations on the job market right now.</h2>
+        <p>It's not magic, it's not luck. It's three layers that compound: a UI that ships, a backend that scales, an AI feature that actually works. Engineers who can do all three are rare. After 21 days, you'll be one of them.</p>
+        <div class="actions">
+          <a href="week-1.html" class="btn btn-pink">Start Day 1 →</a>
+          <a href="index.html" class="btn">Back to overview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHIP IT PUBLICLY -->
+<section class="block">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="chip sky" style="margin-bottom: 1rem;"><span class="dot"></span>Public Trail</span>
+        <h2>Where to leave<br>your evidence.</h2>
+      </div>
+      <div class="right">Recruiters will look you up. Make sure these four surfaces tell a coherent story.</div>
+    </div>
+
+    <div class="outcomes">
+      <div class="outcome">
+        <div class="emoji">🐙</div>
+        <h4>GitHub</h4>
+        <p>Pinned repos. README screenshots. A green commit graph. Profile README with one-line pitch.</p>
+      </div>
+      <div class="outcome">
+        <div class="emoji">💼</div>
+        <h4>LinkedIn</h4>
+        <p>"AI Engineer" in the headline. 21 build-log posts (one per day). Featured pinned demo video.</p>
+      </div>
+      <div class="outcome">
+        <div class="emoji">🌐</div>
+        <h4>Portfolio site</h4>
+        <p>Optional but powerful. A static one-pager linking to your 4 projects, with a clear about &amp; contact.</p>
+      </div>
+      <div class="outcome">
+        <div class="emoji">📄</div>
+        <h4>Resume</h4>
+        <p>One page, PDF, plain typography. Projects above experience. Measurable lines, no fluff.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="col">
+      <div class="footer-brand">
+        <span class="star">✦</span>
+        Sarita Gomi
+      </div>
+      <p class="footer-tag">A roadmap for engineers who would rather ship one real AI product than watch a hundred tutorials about it.</p>
+    </div>
+    <div class="col">
+      <h5>The Plan</h5>
+      <ul>
+        <li><a href="week-1.html">Week 1 · Python</a></li>
+        <li><a href="week-2.html">Week 2 · AI APIs</a></li>
+        <li><a href="week-3.html">Week 3 · Ship It</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h5>Tools</h5>
+      <ul>
+        <li><a href="#" id="resetBtn">Reset progress</a></li>
+        <li><a href="#" onclick="document.getElementById('studyBtn').click();return false;">Toggle study mode</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h5>Made with</h5>
+      <ul>
+        <li>Outfit + DM Sans</li>
+        <li>Plain HTML &amp; CSS</li>
+        <li>Designed in 2026</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>Curated &amp; designed by Sarita Gomi</div>
+    <div>© 2026 · All rights reserved</div>
+  </div>
+</footer>
+
+<div class="study-banner">
+  <span>Study Mode</span>
+  <button id="exitStudy">Exit</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
